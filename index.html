@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Física Experimental | Sistema Massa-Mola (MHS)</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #2563eb;
+            --accent: #0ea5e9;
+            --bg-body: #f1f5f9;
+            --bg-card: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.65;
+        }
+
+        /* Cabeçalho */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.92;
+        }
+
+        /* Barra de Navegação (Abas) */
+        .menu {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            background-color: var(--bg-card);
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .tab-btn {
+            background-color: transparent;
+            color: var(--text-muted);
+            border: none;
+            padding: 10px 18px;
+            font-size: 0.98rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn:hover {
+            background-color: #eff6ff;
+            color: var(--secondary);
+        }
+
+        .tab-btn.active {
+            background-color: var(--secondary);
+            color: white;
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+        }
+
+        /* Container Principal */
+        main {
+            width: 92%;
+            max-width: 1050px;
+            margin: 30px auto;
+            padding: 40px;
+            background-color: var(--bg-card);
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Tipografia e Elementos Internos */
+        h2 {
+            color: var(--primary);
+            font-size: 1.75rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        h3 {
+            color: var(--secondary);
+            font-size: 1.25rem;
+            margin: 26px 0 12px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        ul, ol {
+            margin: 15px 0 20px 25px;
+        }
+
+        li {
+            margin-bottom: 9px;
+        }
+
+        /* Chamada discreta para sites de aprofundamento */
+        .aprofundamento {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-align: left;
+            margin-top: -4px;
+            margin-bottom: 20px;
+        }
+
+        .aprofundamento a {
+            color: var(--secondary);
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s ease, color 0.2s ease;
+        }
+
+        .aprofundamento a:hover {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        /* Cartões de Destaque e Fórmulas */
+        .info-card {
+            background-color: #f8fafc;
+            border-left: 5px solid var(--secondary);
+            padding: 20px 22px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .formula-box {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            margin: 22px 0;
+        }
+
+        .formula {
+            font-family: 'Cambria Math', 'Times New Roman', serif;
+            font-size: 1.75rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .formula-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 0;
+        }
+
+        /* Grid de Etapas */
+        .grid-etapas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .etapa-card {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .etapa-card h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        /* Tabelas Responsivas */
+        .table-container {
+            overflow-x: auto;
+            margin: 20px 0 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        th, td {
+            border: 1px solid var(--border);
+            padding: 10px 8px;
+        }
+
+        th {
+            background-color: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        /* Estilos do Simulador Interativo */
+        .simulador-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 20px;
+            align-items: start;
+        }
+
+        @media (max-width: 780px) {
+            .simulador-layout { grid-template-columns: 1fr; }
+        }
+
+        .painel-controles {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 22px;
+        }
+
+        .campo-grupo {
+            margin-bottom: 16px;
+        }
+
+        .campo-grupo label {
+            display: block;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 6px;
+            font-size: 0.95rem;
+        }
+
+        .campo-grupo input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .campo-grupo input:focus {
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        .atalhos-molas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .btn-atalho {
+            background: #e0e7ff;
+            color: var(--primary);
+            border: 1px solid #bfdbfe;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-atalho:hover {
+            background: #c7d2fe;
+        }
+
+        .botoes-simulador {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+            flex-wrap: wrap;
+        }
+
+        .btn-simular {
+            flex: 1;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-simular:hover {
+            background: var(--primary);
+        }
+
+        .btn-pausar {
+            background: #64748b;
+            color: white;
+            border: none;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-pausar:hover {
+            background: #475569;
+        }
+
+        .painel-canvas {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            text-align: center;
+        }
+
+        #canvasMola {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 380px;
+            height: 360px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .resultados-rapidos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .metrica-box {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .metrica-box span {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .metrica-box strong {
+            font-size: 1.15rem;
+            color: var(--primary);
+        }
+
+        /* Rodapé */
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            main { padding: 20px; }
+            header h1 { font-size: 1.6rem; }
+        }
+
+        /* Grade em 2 colunas para os gráficos ficarem maiores */
+        .grid-graficos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 24px;
+            margin-top: 20px;
+        }
+
+        .grafico-zoom {
+            cursor: zoom-in;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .grafico-zoom:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Estilo para players de vídeo na aba de evidências */
+        .video-evidencia {
+            width: 100%;
+            border-radius: 8px;
+            margin-top: 10px;
+            background-color: #0f172a;
+        }
+
+        /* Modal (Lightbox) para ampliar o gráfico ou foto ao clicar */
+        .modal-zoom {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            inset: 0;
+            background-color: rgba(15, 23, 42, 0.85);
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 20px;
+            cursor: zoom-out;
+        }
+
+        .modal-zoom.aberto {
+            display: flex;
+        }
+
+        .modal-zoom img {
+            max-width: 92vw;
+            max-height: 82vh;
+            border-radius: 12px;
+            background: white;
+            padding: 10px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .modal-zoom p {
+            color: white;
+            margin-top: 12px;
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        /* Ajustes para impressão / exportação em PDF */
+        @media print {
+            .menu { display: none; }
+            .tab-content { display: block !important; page-break-inside: avoid; }
+            main { width: 100%; max-width: none; box-shadow: none; margin: 0; padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Período de Oscilação de um Sistema Massa-Mola</h1>
+        <p>Investigação Experimental do Movimento Harmônico Simples (MHS) e Lei de Hooke</p>
+    </header>
+
+    <nav class="menu">
+        <button class="tab-btn active" onclick="alterarAba(event, 'Apresentacao')">Apresentação</button>
+        <button class="tab-btn" onclick="alterarAba(event, 'Introducao')">Teoria & Lei de Hooke</button>
+        <button class="tab-btn" onclick="alterarAba(event, 'Metodologia')">Metodologia</button>
+        <button class="tab-btn" onclick="alterarAba(event, 'Resultados')">Dados & Conclusões</button>
+        <button class="tab-btn" onclick="alterarAba(event, 'Evidencias')">Fotos & Vídeos</button>
+        <button class="tab-btn" onclick="alterarAba(event, 'Simulador')">Simulador Digital</button>
+    </nav>
+
+    <main>
+        <!-- ABA 1: APRESENTAÇÃO -->
+        <section id="Apresentacao" class="tab-content active">
+            <h2>Apresentação do Trabalho</h2>
+            
+            <div class="info-card">
+                <p><strong>Autor:</strong> Daniel Henrych Faria de Souza</p>
+                <p><strong>Turma:</strong> Informática 2A</p>
+                <p style="margin-bottom: 0;"><strong>Disciplina:</strong> Física Experimental — Movimento Oscilatório</p>
+            </div>
+
+            <h3>Introdução e Objetivo da Investigação</h3>
+            <p>
+                O sistema de massa-mola consiste em um corpo elástico (mola helicoidal) sendo esticado ou comprimido durante um movimento, onde a deformação ocorre quando o corpo é deslocado de sua posição de equilíbrio, tanto verticalmente quanto horizontalmente — sendo utilizado neste experimento apenas o deslocamento vertical.
+            </p>
+            <p>
+                O intuito do experimento é investigar de modo prático se fatores relevantes influenciam o tempo em que um sistema massa-mola demora para completar uma oscilação (período <strong>T</strong>), identificando como cada variável afeta o movimento e determinando os limites de validade do modelo físico-teórico de oscilação, o <strong>Movimento Harmônico Simples (MHS)</strong>.
+            </p>
+            <p>
+                Para tornar a análise mais rigorosa, o estudo não se limita a observar o comportamento bruto das curvas: também aplicamos a <strong>linearização gráfica</strong> (plotando <em>T̄²</em> em função de <em>m</em> e de <em>1/k</em>) para extrair parâmetros físicos diretamente do coeficiente angular das retas de tendência e compará-los com as grandezas experimentais.
+            </p>
+
+            <h3>Grandezas do Sistema</h3>
+            <ul>
+                <li><strong>Massa (m):</strong> Massa dos corpos suspensos na mola (pesos adicionados na extremidade inferior), expressa em quilogramas (kg) nos cálculos no Sistema Internacional (SI).</li>
+                <li><strong>Constante Elástica (k):</strong> Rigidez da mola utilizada, medida em newtons por metro (N/m) e associada à força necessária por unidade de deformação.</li>
+                <li><strong>Amplitude Inicial (A₀ / Δ₀):</strong> Deslocamento inicial imposto ao sistema a partir da posição de equilíbrio antes da soltura, mantido dentro do regime elástico.</li>
+            </ul>
+
+            <h3>Pergunta de Pesquisa e Hipóteses</h3>
+            <p>
+                <strong>Pergunta de Pesquisa:</strong> Como a massa suspensa (<em>m</em>), a constante elástica da mola (<em>k</em>) e a amplitude inicial de soltura (<em>A₀</em>) afetam o período de oscilação (<em>T</em>) de um sistema massa-mola vertical?
+            </p>
+            <ul>
+                <li><strong>Hipótese 1 (Massa):</strong> O período <em>T</em> aumenta conforme cresce a massa suspensa, seguindo a relação com a raiz quadrada de <em>m</em> (<em>T ∝ √m</em>, logo <em>T² ∝ m</em>).</li>
+                <li><strong>Hipótese 2 (Constante elástica):</strong> Molas mais rígidas (maior <em>k</em>) produzem maior força restauradora para a mesma deformação e diminuem o período de oscilação (<em>T ∝ 1/√k</em>, logo <em>T² ∝ 1/k</em>).</li>
+                <li><strong>Hipótese 3 (Amplitude inicial):</strong> Dentro do limite elástico do sistema, o período <em>T</em> permanece praticamente constante ao variar <em>A₀</em> (propriedade de isocronismo).</li>
+            </ul>
+
+            <h3>Aplicações no Cotidiano</h3>
+            <p>
+                O modelo massa-mola é fundamental na física e na engenharia, sendo aplicado no projeto de sistemas de suspensão automotiva (que absorvem irregularidades da via), acelerômetros de smartphones (que detectam inclinação e movimento por deslocamento de massas internas), amortecedores sísmicos em edifícios e até na medição de massa de astronautas em ambiente de microgravidade (onde o peso deixa de servir como referência).
+            </p>
+        </section>
+
+        <!-- ABA 2: INTRODUÇÃO E MODELO TEÓRICO -->
+        <section id="Introducao" class="tab-content">
+            <h2>Fundamentação Teórica</h2>
+
+            <h3>Força Elástica e Lei de Hooke</h3>
+            <p class="aprofundamento">
+                Site que se aprofunda no assunto: <a href="https://universonarrado.com.br/blog/formulas/lei-de-hooke/" target="_blank" rel="noopener noreferrer">Lei de Hooke — Universo Narrado</a>
+            </p>
+            <p>
+                A força elástica é uma força restauradora que procura trazer a mola de volta à sua posição de equilíbrio. Formulada por Robert Hooke no século XVII, a Lei de Hooke estabelece que, dentro do limite elástico do material, a intensidade da força restauradora é diretamente proporcional à deformação sofrida pela mola.
+            </p>
+
+            <div class="formula-box">
+                <div class="formula">Fₑₗ = -k · x</div>
+                <p class="formula-desc">
+                    <strong>Fₑₗ:</strong> Força elástica (N) &nbsp;|&nbsp; 
+                    <strong>k:</strong> Constante elástica (N/m) &nbsp;|&nbsp; 
+                    <strong>x:</strong> Deslocamento em relação ao equilíbrio (m) &nbsp;|&nbsp; 
+                    <strong>Sinal negativo:</strong> Sentido oposto ao deslocamento
+                </p>
+            </div>
+
+            <p>
+                Na montagem vertical, quando uma massa <em>m</em> é pendurada na mola, o sistema entra em equilíbrio estático quando a força elástica para cima compensa o peso para baixo (<em>k · Δx_eq = m · g</em>). Ao puxar ou comprimir a massa a partir dessa posição de equilíbrio, a força resultante restauradora passa a ser proporcional ao deslocamento <em>x</em> em relação ao equilíbrio, gerando uma aceleração proporcional a <em>-x</em> — característica definidora do MHS.
+            </p>
+            <p>
+                Comparando molas utilizadas no experimento — por exemplo, a <strong>Mola 1 (k = 2,25 N/m)</strong> e a <strong>Mola 2 (k = 9,81 N/m)</strong> —, a Mola 2 apresenta maior rigidez e maior resistência à deformação para um mesmo deslocamento. Para uma mesma massa suspensa, a Mola 2 tende a realizar suas oscilações mais rapidamente do que a Mola 1.
+            </p>
+
+            <h3>Funcionamento do Sistema e Etapas da Oscilação</h3>
+            <p>
+                Com uma massa presa à extremidade inferior da mola suspensa, aguarda-se o equilíbrio estático e desloca-se o corpo verticalmente para baixo (em 3,0 cm na Etapa 1) antes de soltá-lo. As oscilações podem ser compreendidas em quatro etapas cíclicas:
+            </p>
+            <ol>
+                <li><strong>Posição de equilíbrio:</strong> quando a massa permanece parada, pois a força elástica da mola equilibra a força peso.</li>
+                <li><strong>Deslocamento para baixo:</strong> quando puxamos a massa, a mola se alonga e surge uma força elástica para cima, tentando fazê-la retornar ao equilíbrio.</li>
+                <li><strong>Passagem pelo equilíbrio:</strong> ao passar pela posição de equilíbrio, a massa continua se movimentando devido à velocidade adquirida durante o movimento (onde a velocidade atinge seu módulo máximo no modelo ideal).</li>
+                <li><strong>Retorno:</strong> após ultrapassar o equilíbrio, a massa segue até o outro extremo da oscilação, onde a força elástica atua no sentido contrário ao deslocamento, promovendo o retorno e repetindo o movimento oscilatório.</li>
+            </ol>
+
+            <h3>O Movimento Harmônico Simples (MHS) e a Linearização</h3>
+            <p class="aprofundamento">
+                Site que se aprofunda no assunto: <a href="https://www.todamateria.com.br/movimento-harmonico-simples/" target="_blank" rel="noopener noreferrer">Movimento Harmônico Simples (MHS) — Toda Matéria</a>
+            </p>
+            <p>
+                De acordo com o modelo teórico do MHS para um sistema massa-mola ideal, o período <strong>T</strong> de uma oscilação completa é dado por:
+            </p>
+
+            <div class="formula-box">
+                <div class="formula">T = 2π · √(m / k)</div>
+                <p class="formula-desc">
+                    <strong>T:</strong> Período de oscilação (s) &nbsp;|&nbsp; 
+                    <strong>2:</strong> Constante numérica (sem unidade) &nbsp;|&nbsp; 
+                    <strong>π:</strong> Constante matemática (~3,1416, sem unidade)<br>
+                    <strong>m:</strong> Massa do corpo suspenso (kg) &nbsp;|&nbsp; 
+                    <strong>k:</strong> Constante elástica da mola (N/m) &nbsp;|&nbsp; 
+                    <strong>√:</strong> Raiz quadrada aplicada à fração m/k
+                </p>
+            </div>
+
+            <p>
+                Como <em>T</em> depende da raiz quadrada de <em>m</em> e do inverso da raiz quadrada de <em>k</em>, os gráficos diretos de <em>T̄ × m</em> e <em>T̄ × k</em> são curvas. Elevando ambos os lados da equação ao quadrado, obtemos <strong>T² = (4π² / k) · m</strong>, o que transforma a relação em uma reta ao plotar <strong>T² em função de m</strong> (com inclinação angular igual a <em>4π² / k</em>) ou em uma reta ao plotar <strong>T² em função de 1/k</strong> (com inclinação angular igual a <em>4π² · m</em>, quando <em>m</em> é mantida fixa).
+            </p>
+
+            <h3>Conservação de Energia e Limites de Validade do MHS</h3>
+            <p class="aprofundamento">
+                Site que se aprofunda no assunto: <a href="https://www.todamateria.com.br/movimento-harmonico-simples/" target="_blank" rel="noopener noreferrer">Energia no MHS e Conservação — Toda Matéria</a>
+            </p>
+            <p>
+                Em um sistema oscilatório ideal (sem dissipação por atrito ou resistência do ar), a energia mecânica total se conserva e se transforma continuamente entre energia cinética (<em>K = ½mv²</em>) e energia potencial elástica (<em>Uₑ = ½kx²</em>) em torno da posição de equilíbrio — na qual a força elástica equilibra o peso na configuração vertical e a energia cinética atinge seu valor máximo. Em situações reais, parte dessa energia mecânica é gradualmente convertida em energia térmica devido ao arrasto do ar e a perdas internas na mola, amortecendo levemente a amplitude ao longo do tempo sem alterar de forma expressiva o período no regime linear.
+            </p>
+            <p>
+                <strong>Limites de Validade:</strong> O modelo do MHS pressupõe que a mola obedeça estritamente à Lei de Hooke (sem atingir o limite elástico nem deformação permanente), que a massa da mola seja desprezível frente à massa suspensa e que as oscilações ocorram sem grandes efeitos não lineares ou perturbações laterais.
+            </p>
+        </section>
+
+        <!-- ABA 3: METODOLOGIA -->
+        <section id="Metodologia" class="tab-content">
+            <h2>Procedimentos Metodológicos</h2>
+
+            <h3>Equipamentos e Itens Utilizados</h3>
+            <ul>
+                <li><strong>Suporte:</strong> Base rígida firme e estável com haste vertical para sustentar as molas e os corpos suspensos.</li>
+                <li><strong>Molas helicoidais:</strong> Molas simples com constantes elásticas distintas e conhecidas (ou determinadas previamente pela Lei de Hooke):
+                    <ul>
+                        <li>Mola 1: <strong>2,25 N/m</strong></li>
+                        <li>Mola 2: <strong>9,81 N/m</strong></li>
+                        <li>Mola 3: <strong>5,30 N/m</strong></li>
+                        <li>Mola 4: <strong>3,00 N/m</strong></li>
+                        <li>Mola 5: <strong>15,00 N/m</strong></li>
+                    </ul>
+                </li>
+                <li><strong>Corpos suspensos:</strong> Conjunto de massas colocadas na extremidade inferior da mola (faixa recomendada de 10 g a 500 g), com valores previamente determinados e aferidos.</li>
+                <li><strong>Marcador fiducial:</strong> Indicador visual utilizado para identificar a posição de referência durante o movimento.</li>
+                <li><strong>Cronometragem e posição:</strong> Cronômetro digital para medir o tempo das oscilações e régua milimetrada vertical (resolução de ±1 mm) para medir posição e deslocamento.</li>
+            </ul>
+
+            <h3>Normas de Segurança e Cuidados Práticos</h3>
+            <div class="info-card">
+                <ul style="margin-bottom: 0;">
+                    <li><strong>Limite elástico das molas:</strong> Uso de massas compatíveis com cada mola para não ultrapassar o limite elástico nem causar deformação permanente.</li>
+                    <li><strong>Limite de soltura e segurança:</strong> Puxar a mola moderadamente para baixo evita deformação permanente e impede que mola ou peso se soltem em alta velocidade, reduzindo riscos de perda de material ou ferimentos. Na Etapa 1, o deslocamento de soltura adotado foi de <strong>3,0 cm</strong> a partir da marcação após o equilíbrio.</li>
+                    <li><strong>Contrapesos e estabilidade da base:</strong> Bases estabilizadas com apoios metálicos e contrapesos para evitar movimentações que comprometam a precisão das medições.</li>
+                    <li><strong>Marcação na régua e soltura vertical:</strong> Após atingir o equilíbrio estático com a massa acoplada, faz-se uma marcação na régua (com canetão) como referência do marcador fiducial. Inicia-se o cronômetro ao passar pelo ponto de referência e conta-se 10 oscilações completas (<em>T = t / 10</em>), repetindo cada configuração 5 vezes e soltando verticalmente para evitar oscilações laterais.</li>
+                    <li><strong>Controle de dispersão e repetibilidade:</strong> A dispersão de cada série foi avaliada por <em>Tmáx − Tmín</em>, descartando leituras com desvio acentuado superior a 10% em relação às demais repetições (como ocorreu no Ensaio 4 da Etapa 1).</li>
+                </ul>
+            </div>
+
+            <h3>Etapas do Experimento</h3>
+            <div class="grid-etapas">
+                <div class="etapa-card">
+                    <h4>Etapa 1: Variação da Massa (m)</h4>
+                    <p>Mantivemos a mola (<em>k</em>) e a amplitude inicial (<em>A₀ = 3,0 cm</em>) constantes, variando a massa suspensa em <strong>6 massas</strong> distintas para observar o aumento do período e linearizar <em>T̄² × m</em>.</p>
+                </div>
+                <div class="etapa-card">
+                    <h4>Etapa 2: Variação da Mola (k)</h4>
+                    <p>Fixamos a massa suspensa e <em>A₀ = 3,0 cm</em>, testando diferentes molas para analisar como a rigidez reduz o tempo de oscilação e linearizar <em>T̄² × (1/k)</em>.</p>
+                </div>
+                <div class="etapa-card">
+                    <h4>Etapa 3: Variação da Amplitude (A₀)</h4>
+                    <p>Com <em>m</em> e <em>k</em> fixos, soltamos o sistema para amplitudes de <strong>2 a 10 cm</strong> (2,0 cm, 4,0 cm, 6,0 cm, 8,0 cm e 10,0 cm) para testar a propriedade do isocronismo por meio da razão <em>T̄<sub>A₀</sub>/T₀</em>.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABA 4: RESULTADOS E CONCLUSÕES -->
+        <section id="Resultados" class="tab-content">
+            <h2>Coleta de Dados e Análise</h2>
+            <p>Abaixo estão estruturadas as tabelas com os dados coletados durante as três etapas da prática experimental, seguidas da análise gráfica, da linearização e das conclusões:</p>
+
+            <h3>Etapa 1 — Dependência com a Massa (m)</h3>
+            <p><em>Parâmetros fixos: Constante elástica k ≈ 3,13 N/m (0,0313 N/cm) | Amplitude inicial A₀ = 3,0 cm</em></p>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ensaio</th>
+                            <th>Massa [m] (kg)</th>
+                            <th>t1 (s)</th>
+                            <th>t2 (s)</th>
+                            <th>t3 (s)</th>
+                            <th>t4 (s)</th>
+                            <th>t5 (s)</th>
+                            <th>Dispersão<br>Tmáx - Tmín (s)</th>
+                            <th>Tempo Médio<br>(10 oscilações)<br>(Tméd) (s)</th>
+                            <th>Período Médio<br>(1 oscilação)<br>T̄ = Tméd/10 (s)</th>
+                            <th>Período Quadrático<br>(1 oscilação)<br>T̄² (s²)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td>0,0133</td><td>4,89</td><td>4,85</td><td>4,78</td><td>4,81</td><td>4,77</td><td>0,12 s</td><td>4,820</td><td>0,4820</td><td>0,232324</td></tr>
+                        <tr><td>2</td><td>0,0228</td><td>5,96</td><td>5,98</td><td>5,91</td><td>6,00</td><td>6,01</td><td>0,10 s</td><td>5,972</td><td>0,5972</td><td>0,356648</td></tr>
+                        <tr><td>3</td><td>0,0322</td><td>6,77</td><td>6,91</td><td>6,88</td><td>6,76</td><td>6,83</td><td>0,15 s</td><td>6,830</td><td>0,6830</td><td>0,466489</td></tr>
+                        <tr><td>4</td><td>0,0416</td><td>7,68</td><td>7,69</td><td>7,65</td><td>7,65</td><td>— (6,86 descartado)</td><td>0,04 s</td><td>7,668</td><td>0,7668</td><td>0,587906</td></tr>
+                        <tr><td>5</td><td>0,0509</td><td>8,40</td><td>8,40</td><td>8,45</td><td>8,43</td><td>8,56</td><td>0,16 s</td><td>8,448</td><td>0,8448</td><td>0,713687</td></tr>
+                        <tr><td>6</td><td>0,0605</td><td>9,04</td><td>9,10</td><td>9,11</td><td>9,06</td><td>9,11</td><td>0,07 s</td><td>9,084</td><td>0,9084</td><td>0,825191</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: -20px; margin-bottom: 25px;">
+                Nota sobre o Ensaio 4: A leitura isolada de 6,86 s divergiu em mais de 10% das demais medições (7,68 s, 7,69 s, 7,65 s e 7,65 s) e foi descartada conforme o critério de repetibilidade, resultando em Tméd = 7,668 s, T̄ = 0,7668 s, T̄² = 0,587906 s² e dispersão de 0,04 s.
+            </p>
+
+            <h3>Etapa 2 — Dependência com a Constante Elástica (k)</h3>
+            <p><em>Parâmetros fixos: Massa suspensa m ≈ 0,0677 kg (67,7 g) | Amplitude inicial A₀ = 3,0 cm</em></p>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ensaio</th>
+                            <th>Mola<br>Constante Elástica<br>(N/m)</th>
+                            <th>t1<br>(s)</th>
+                            <th>t2<br>(s)</th>
+                            <th>t3<br>(s)</th>
+                            <th>t4<br>(s)</th>
+                            <th>t5<br>(s)</th>
+                            <th>Dispersão<br>Tmáx - Tmín (s)</th>
+                            <th>Tempo Médio<br>(10 oscilações)<br>(Tméd) (s)</th>
+                            <th>Período Médio<br>(1 oscilação)<br>T̄ = Tméd/10 (s)</th>
+                            <th>Período Quadrático<br>(1 oscilação)<br>T̄² (s²)</th>
+                            <th>Razão Inversa<br>1/k (m/N)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td>3,00 N/m</td><td>9,50</td><td>9,58</td><td>9,53</td><td>9,53</td><td>9,55</td><td>0,08 s</td><td>9,538</td><td>0,9538</td><td>0,909734</td><td>0,333</td></tr>
+                        <tr><td>2</td><td>9,81 N/m</td><td>5,22</td><td>5,24</td><td>5,21</td><td>5,20</td><td>5,22</td><td>0,04 s</td><td>5,218</td><td>0,5218</td><td>0,272275</td><td>0,102</td></tr>
+                        <tr><td>3</td><td>15,00 N/m</td><td>4,39</td><td>4,42</td><td>4,40</td><td>4,40</td><td>4,42</td><td>0,03 s</td><td>4,406</td><td>0,4406</td><td>0,194128</td><td>0,067</td></tr>
+                        <tr><td>4</td><td>5,30 N/m</td><td>7,02</td><td>7,06</td><td>7,07</td><td>7,05</td><td>7,10</td><td>0,08 s</td><td>7,060</td><td>0,7060</td><td>0,498436</td><td>0,189</td></tr>
+                        <tr><td>5</td><td>2,25 N/m</td><td>10,85</td><td>11,00</td><td>10,88</td><td>10,89</td><td>10,90</td><td>0,15 s</td><td>10,904</td><td>1,0904</td><td>1,188972</td><td>0,444</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Etapa 3 — Teste de Isocronismo (Amplitude A₀)</h3>
+            <p><em>Parâmetros fixos: Relação m/k ≈ 0,00655 s² (ex.: m = 0,050 kg e k ≈ 7,63 N/m)</em></p>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ensaio</th>
+                            <th>Amplitude Inicial<br>A0</th>
+                            <th>t1<br>(s)</th>
+                            <th>t2<br>(s)</th>
+                            <th>t3<br>(s)</th>
+                            <th>t4<br>(s)</th>
+                            <th>t5<br>(s)</th>
+                            <th>Dispersão<br>Tmáx - Tmín (s)</th>
+                            <th>Tempo Médio<br>(10 oscilações)<br>(Tméd) (s)</th>
+                            <th>Período Médio<br>(1 oscilação)<br>T̄ = Tméd/10 (s)</th>
+                            <th>Razão<br>T̄A0 / T0</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td>2,0 cm (T0)</td><td>5,10</td><td>5,07</td><td>5,10</td><td>5,07</td><td>5,08</td><td>0,03 s</td><td>5,084</td><td>0,5084</td><td>1,000000</td></tr>
+                        <tr><td>2</td><td>4,0 cm</td><td>5,19</td><td>5,11</td><td>5,12</td><td>5,13</td><td>5,13</td><td>0,08 s</td><td>5,136</td><td>0,5136</td><td>1,010228</td></tr>
+                        <tr><td>3</td><td>6,0 cm</td><td>5,08</td><td>5,00</td><td>5,09</td><td>4,99</td><td>5,03</td><td>0,10 s</td><td>5,038</td><td>0,5038</td><td>0,990952</td></tr>
+                        <tr><td>4</td><td>8,0 cm</td><td>5,08</td><td>5,01</td><td>5,03</td><td>5,05</td><td>5,08</td><td>0,07 s</td><td>5,050</td><td>0,5050</td><td>0,993312</td></tr>
+                        <tr><td>5</td><td>10,0 cm</td><td>5,07</td><td>5,01</td><td>5,05</td><td>5,06</td><td>5,07</td><td>0,06 s</td><td>5,052</td><td>0,5052</td><td>0,993706</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Síntese Comparativa das Três Etapas</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Etapa</th>
+                            <th>Variável Independente</th>
+                            <th>Comportamento Observado em T̄</th>
+                            <th>Parâmetro Extraído / Resultado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Etapa 1</strong></td>
+                            <td>Massa <em>m</em> (0,0133 kg a 0,0605 kg)</td>
+                            <td>Cresce de 0,4820 s para 0,9084 s (curva não linear; reta em <em>T̄² × m</em>)</td>
+                            <td>Inclinação ≈ 12,61 s²/kg → <strong>k ≈ 3,13 N/m</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Etapa 2</strong></td>
+                            <td>Constante <em>k</em> (2,25 N/m a 15,00 N/m)</td>
+                            <td>Decresce de 1,0904 s para 0,4406 s (curva não linear; reta em <em>T̄² × 1/k</em>)</td>
+                            <td>Inclinação ≈ 2,67 N·s²/m → <strong>m ≈ 0,0677 kg (67,7 g)</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Etapa 3</strong></td>
+                            <td>Amplitude <em>A₀</em> (2,0 cm a 10,0 cm)</td>
+                            <td>Permanece entre 0,5038 s e 0,5136 s</td>
+                            <td>Razão <em>T̄<sub>A₀</sub>/T₀</em> entre <strong>0,991</strong> e <strong>1,010</strong> (~1,00)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Análise Gráfica e Linearização</h3>
+            <p>Os gráficos abaixo apresentam o comportamento experimental do período em função de cada variável investigada, acompanhados das respectivas linearizações e da comparação entre as molas utilizadas:</p>
+            <p style="font-size: 0.9rem; color: var(--text-muted);"><em>Dica: Clique em qualquer gráfico abaixo para ampliá-lo.</em></p>
+
+            <div class="grid-graficos">
+                <div class="etapa-card">
+                    <h4>Etapa 1: Período (T̄) × Massa (m)</h4>
+                    <img class="grafico-zoom" src="img/grafico1_T_m.png" alt="Etapa 1: Período (T̄) × Massa (m)" style="width: 100%; border-radius: 8px; margin-top: 10px;">
+                    <p style="margin-top: 10px; font-size: 0.9rem;">Tendência curvilínea crescente, compatível com T ∝ √m: o período aumenta, mas a taxa de crescimento diminui para massas maiores.</p>
+                </div>
+
+                <div class="etapa-card">
+                    <h4>Etapa 1 (Linearizado): T̄² × Massa (m)</h4>
+                    <img class="grafico-zoom" src="img/grafico2_T2_m.png" alt="Etapa 1 (Linearizado): T̄² × Massa (m)" style="width: 100%; border-radius: 8px; margin-top: 10px;">
+                    <p style="margin-top: 10px; font-size: 0.9rem;">
+                        <strong>Inclinação (gradiente):</strong> 12,61 s²/kg<br>
+                        <strong>Constante elástica extraída:</strong> k = 4π² / 12,61 ≈ <strong>3,13 N/m</strong><br>
+                        A relação linear confirma <em>T² ∝ m</em> prevista pelo MHS.
+                    </p>
+                </div>
+
+                <div class="etapa-card">
+                    <h4>Etapa 2: Período (T̄) × Rigidez (k)</h4>
+                    <img class="grafico-zoom" src="img/grafico3_T_k.png" alt="Etapa 2: Período (T̄) × Rigidez (k)" style="width: 100%; border-radius: 8px; margin-top: 10px;">
+                    <p style="margin-top: 10px; font-size: 0.9rem;">Queda não linear do período com o aumento da constante elástica k: molas mais rígidas oferecem maior força restauradora e oscilam mais rápido.</p>
+                </div>
+
+                <div class="etapa-card">
+                    <h4>Etapa 2 (Linearizado): T̄² × Inverso (1/k)</h4>
+                    <img class="grafico-zoom" src="img/grafico4_T2_invk.png" alt="Etapa 2 (Linearizado): T̄² × Inverso (1/k)" style="width: 100%; border-radius: 8px; margin-top: 10px;">
+                    <p style="margin-top: 10px; font-size: 0.9rem;">
+                        <strong>Inclinação (gradiente):</strong> 2,67 N·s²/m<br>
+                        <strong>Massa experimental extraída:</strong> m = 2,67 / 4π² ≈ <strong>0,0677 kg (67,7 g)</strong><br>
+                        O alinhamento linear valida <em>T² ∝ 1/k</em> para massa constante.
+                    </p>
+                </div>
+
+                <div class="etapa-card">
+                    <h4>Etapa 3: Teste de Isocronismo (T̄<sub>A₀</sub>/T₀ × A₀)</h4>
+                    <img class="grafico-zoom" src="img/grafico5_isocronismo.png" alt="Etapa 3: Teste de Isocronismo (T̄_A₀/T₀ × A₀)" style="width: 100%; border-radius: 8px; margin-top: 10px;">
+                    <p style="margin-top: 10px; font-size: 0.9rem;">A razão mantém-se praticamente constante em torno de 1,00 (variação entre 0,991 e 1,010), confirmando o isocronismo do MHS na faixa de 2,0 cm a 10,0 cm.</p>
+                </div>
+
+                <div class="etapa-card">
+                    <h4>Comparação das Constantes Elásticas das Molas</h4>
+                    <img class="grafico-zoom" src="img/grafico_molas.png" alt="Comparação das constantes elásticas das molas utilizadas" style="width: 100%; border-radius: 8px; margin-top: 10px;">
+                    <p style="margin-top: 10px; font-size: 0.9rem;">Comparação entre as molas testadas (2,25 N/m a 15,00 N/m) e sua influência na rigidez do sistema e na frequência de oscilação.</p>
+                </div>
+            </div>
+
+            <h3>Fontes de Erro e Conclusões</h3>
+            <p>
+                <strong>Fontes de Erro Identificadas:</strong> Durante a execução, pequenas variações podem ocorrer devido ao tempo de reação humano ao acionar e parar o cronômetro, erro de paralaxe na leitura da régua ao definir <em>A₀</em> ou observar a marcação do marcador fiducial, resistência do ar, leves oscilações laterais e a própria massa da mola (que no modelo ideal é desprezada).
+            </p>
+            <ul>
+                <li><strong>Etapa 1 (Massa):</strong> O período médio cresceu de <strong>0,4820 s</strong> (para <em>m = 0,0133 kg</em>) até <strong>0,9084 s</strong> (para <em>m = 0,0605 kg</em>), seguindo uma curva crescente não linear; pela inclinação da reta em <em>T̄² × m</em> (<strong>12,61 s²/kg</strong>), obteve-se <strong>k ≈ 3,13 N/m</strong>.</li>
+                <li><strong>Etapa 2 (Constante Elástica):</strong> O período médio diminuiu de <strong>1,0904 s</strong> (em <em>k = 2,25 N/m</em>) para <strong>0,4406 s</strong> (em <em>k = 15,00 N/m</em>); pela inclinação da reta em <em>T̄² × (1/k)</em> (<strong>2,67 N·s²/m</strong>), obteve-se <strong>m ≈ 0,0677 kg (67,7 g)</strong>.</li>
+                <li><strong>Etapa 3 (Isocronismo):</strong> Para amplitudes de <strong>2,0 cm</strong> a <strong>10,0 cm</strong>, o período médio variou apenas entre <strong>0,5038 s</strong> e <strong>0,5136 s</strong>, mantendo a razão <em>T̄<sub>A₀</sub>/T₀</em> entre <strong>0,991</strong> e <strong>1,010</strong> (média de <strong>0,998</strong>).</li>
+            </ul>
+            <p>
+                <strong>Conclusão Geral:</strong> Os resultados experimentais confirmam o modelo do Movimento Harmônico Simples: o período <em>T</em> aumenta com a raiz quadrada da massa <em>m</em>, diminui com o aumento da constante elástica <em>k</em> e permanece praticamente constante para diferentes amplitudes iniciais <em>A₀</em> (razão <em>T̄/T₀ ≈ 1</em>), validando o isocronismo dentro do regime elástico.
+            </p>
+        </section>
+
+        <!-- ABA 5: FOTOS & VÍDEOS -->
+        <section id="Evidencias" class="tab-content">
+            <h2>Fotos & Vídeos do Experimento</h2>
+            <p>Registros dos instrumentos utilizados, das anotações do quadro e dos vídeos da prática experimental. Clique nas fotos para ampliar.</p>
+
+            <h3>Instrumentos e Anotações do Quadro</h3>
+            <div class="grid-graficos">
+                <div class="etapa-card">
+                    <h4>Balança Digital Portátil</h4>
+                    <img class="grafico-zoom" src="img/balanca_digital.jpg" alt="Balança digital portátil utilizada para aferir massas" style="width: 100%; border-radius: 8px; margin-top: 10px;">
+                    <p style="margin-top: 10px; font-size: 0.9rem;">Balança digital portátil com tampa transparente, apoiada na bancada ao lado de uma base azul de suporte.</p>
+                </div>
+
+                <div class="etapa-card">
+                    <h4>Suportes, Régua Vertical e Sistema Massa-Mola</h4>
+                    <img class="grafico-zoom" src="img/suporte_mola_regua.jpg" alt="Suportes verticais, régua transparente, garra e mola helicoidal com massa" style="width: 100%; border-radius: 8px; margin-top: 10px;">
+                    <p style="margin-top: 10px; font-size: 0.9rem;">Aparato montado na bancada com hastes em bases azuis, régua vertical presa por garra e mola helicoidal suspensa com corpo na haste horizontal, em frente ao quadro branco.</p>
+                </div>
+
+                <div class="etapa-card">
+                    <h4>Constantes Elásticas Anotadas no Quadro</h4>
+                    <img class="grafico-zoom" src="img/quadro_constantes_molas.jpg" alt="Anotações no quadro: MOLA 1 = 2,25 N/m, MOLA 2 = 9,81 N/m, MOLA 3 = 5,3 N/m, MOLA 4 = 3,00 N/m e MOLA 5 = 15,00 N/m" style="width: 100%; border-radius: 8px; margin-top: 10px;">
+                    <p style="margin-top: 10px; font-size: 0.9rem;">Registro no quadro das cinco constantes elásticas: MOLA 1 = 2,25 N/m, MOLA 2 = 9,81 N/m, MOLA 3 = 5,3 N/m, MOLA 4 = 3,00 N/m e MOLA 5 = 15,00 N/m.</p>
+                </div>
+            </div>
+
+            <h3>Vídeos da Prática</h3>
+            <div class="grid-etapas">
+                <div class="etapa-card">
+                    <h4>Vídeo 1 — Registro do Experimento</h4>
+                    <video class="video-evidencia" controls preload="metadata">
+                        <source src="videos/video1.mp4" type="video/mp4">
+                        Seu navegador não suporta reprodução de vídeo.
+                    </video>
+                    <p style="margin-top: 10px; font-size: 0.9rem;">Gravação da realização do experimento.</p>
+                </div>
+
+                <div class="etapa-card">
+                    <h4>Vídeo 2 — Registro do Experimento</h4>
+                    <video class="video-evidencia" controls preload="metadata">
+                        <source src="videos/video2.mp4" type="video/mp4">
+                        Seu navegador não suporta reprodução de vídeo.
+                    </video>
+                    <p style="margin-top: 10px; font-size: 0.9rem;">Gravação complementar das medições.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABA 6: SIMULADOR DIGITAL -->
+        <section id="Simulador" class="tab-content">
+            <h2>Simulador Digital do Sistema Massa-Mola</h2>
+            <p>
+                Insira qualquer valor de <strong>constante elástica (k)</strong>, <strong>massa (m)</strong> e <strong>amplitude inicial (A₀)</strong> para visualizar a oscilação vertical em tempo real e gerar uma tabela simulada com 5 ensaios de 10 oscilações completas (incluindo pequena variação aleatória realista de medição manual).
+            </p>
+
+            <div class="simulador-layout">
+                <!-- Controles -->
+                <div class="painel-controles">
+                    <h3 style="margin-top: 0;">Parâmetros do Sistema</h3>
+
+                    <div class="campo-grupo">
+                        <label for="simK">Constante Elástica da Mola — k (N/m):</label>
+                        <input type="number" id="simK" value="3.00" min="0.5" max="100" step="0.05">
+                        <div class="atalhos-molas">
+                            <button type="button" class="btn-atalho" onclick="definirMola(2.25)">Mola 1 (2,25)</button>
+                            <button type="button" class="btn-atalho" onclick="definirMola(9.81)">Mola 2 (9,81)</button>
+                            <button type="button" class="btn-atalho" onclick="definirMola(5.30)">Mola 3 (5,30)</button>
+                            <button type="button" class="btn-atalho" onclick="definirMola(3.00)">Mola 4 (3,00)</button>
+                            <button type="button" class="btn-atalho" onclick="definirMola(15.00)">Mola 5 (15,00)</button>
+                        </div>
+                    </div>
+
+                    <div class="campo-grupo">
+                        <label for="simMassa">Massa Suspensa — m (gramas):</label>
+                        <input type="number" id="simMassa" value="20" min="1" max="2000" step="1">
+                    </div>
+
+                    <div class="campo-grupo">
+                        <label for="simAmplitude">Amplitude Inicial — A₀ (cm):</label>
+                        <input type="number" id="simAmplitude" value="3.0" min="0.5" max="15" step="0.5">
+                    </div>
+
+                    <div class="botoes-simulador">
+                        <button type="button" class="btn-simular" onclick="iniciarSimulacao()">Simular e Gerar Tabela</button>
+                        <button type="button" class="btn-pausar" id="btnPausar" onclick="alternarPausa()">Pausar</button>
+                    </div>
+
+                    <div class="resultados-rapidos">
+                        <div class="metrica-box">
+                            <span>Período Teórico (T)</span>
+                            <strong id="resPeriodo">0,5130 s</strong>
+                        </div>
+                        <div class="metrica-box">
+                            <span>Frequência (f)</span>
+                            <strong id="resFreq">1,95 Hz</strong>
+                        </div>
+                        <div class="metrica-box">
+                            <span>Alongamento (Δx)</span>
+                            <strong id="resDeform">6,54 cm</strong>
+                        </div>
+                        <div class="metrica-box">
+                            <span>Vel. Máxima (vₘₐₓ)</span>
+                            <strong id="resVmax">0,37 m/s</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Animação Canvas -->
+                <div class="painel-canvas">
+                    <canvas id="canvasMola" width="380" height="360"></canvas>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); text-align: center; margin-top: 10px; margin-bottom: 0;">
+                        Linha tracejada azul: posição de equilíbrio estático | Círculo azul: corpo suspenso
+                    </p>
+                </div>
+            </div>
+
+            <h3>Tabela Simulada de Ensaios (10 Oscilações Completas)</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">
+                Os tempos <strong>t1</strong> a <strong>t5</strong> representam 5 medições de 10 oscilações (<em>10·T</em>) com pequena dispersão aleatória (±0,05 s) semelhante ao cronômetro manual em laboratório:
+            </p>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>k (N/m)</th>
+                            <th>m (kg)</th>
+                            <th>t1 (s)</th>
+                            <th>t2 (s)</th>
+                            <th>t3 (s)</th>
+                            <th>t4 (s)</th>
+                            <th>t5 (s)</th>
+                            <th>Dispersão<br>Tmáx - Tmín (s)</th>
+                            <th>Tempo Médio<br>Tméd (10T) (s)</th>
+                            <th>Período Médio<br>T̄ = Tméd/10 (s)</th>
+                            <th>Período Quadrático<br>T̄² (s²)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="corpoTabelaSimulada">
+                        <!-- Preenchido automaticamente pelo JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Trabalho de Física Experimental — Desenvolvido por Daniel Henrych Faria de Souza (Informática 2A)
+    </footer>
+
+    <div id="modalZoom" class="modal-zoom" onclick="fecharZoom()">
+        <img id="imgAmpliada" src="" alt="Imagem ampliada">
+        <p id="legendaAmpliada"></p>
+    </div>
+
+    <script>
+        function alterarAba(evt, nomeAba) {
+            let conteudos = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < conteudos.length; i++) {
+                conteudos[i].classList.remove("active");
+            }
+
+            let botoes = document.getElementsByClassName("tab-btn");
+            for (let i = 0; i < botoes.length; i++) {
+                botoes[i].classList.remove("active");
+            }
+
+            document.getElementById(nomeAba).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+
+        document.querySelectorAll('.grafico-zoom').forEach(img => {
+            img.addEventListener('click', () => {
+                document.getElementById('imgAmpliada').src = img.src;
+                document.getElementById('legendaAmpliada').textContent = img.alt + ' (Clique fora ou pressione ESC para fechar)';
+                document.getElementById('modalZoom').classList.add('aberto');
+            });
+        });
+
+        function fecharZoom() {
+            document.getElementById('modalZoom').classList.remove('aberto');
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') fecharZoom();
+        });
+
+        /* ================= SIMULADOR DIGITAL MHS ================= */
+        let simEstado = {
+            k: 3.00,
+            mKg: 0.020,
+            ampCm: 3.0,
+            periodo: 0.5130,
+            omega: 12.247,
+            tempoDecorrido: 0,
+            ultimoFrame: null,
+            pausado: false
+        };
+
+        function definirMola(valorK) {
+            document.getElementById('simK').value = valorK.toFixed(2);
+            iniciarSimulacao();
+        }
+
+        function alternarPausa() {
+            simEstado.pausado = !simEstado.pausado;
+            document.getElementById('btnPausar').textContent = simEstado.pausado ? 'Continuar' : 'Pausar';
+            if (!simEstado.pausado) {
+                simEstado.ultimoFrame = performance.now();
+            }
+        }
+
+        function iniciarSimulacao() {
+            let k = parseFloat(document.getElementById('simK').value);
+            let mGramas = parseFloat(document.getElementById('simMassa').value);
+            let ampCm = parseFloat(document.getElementById('simAmplitude').value);
+
+            if (isNaN(k) || k <= 0) k = 3.00;
+            if (isNaN(mGramas) || mGramas <= 0) mGramas = 20;
+            if (isNaN(ampCm) || ampCm <= 0) ampCm = 3.0;
+
+            let mKg = mGramas / 1000.0;
+            let periodo = 2 * Math.PI * Math.sqrt(mKg / k);
+            let freq = 1 / periodo;
+            let omega = (2 * Math.PI) / periodo;
+            let deformCm = ((mKg * 9.81) / k) * 100;
+            let vMax = omega * (ampCm / 100);
+
+            simEstado.k = k;
+            simEstado.mKg = mKg;
+            simEstado.ampCm = ampCm;
+            simEstado.periodo = periodo;
+            simEstado.omega = omega;
+            simEstado.tempoDecorrido = 0;
+            simEstado.pausado = false;
+            document.getElementById('btnPausar').textContent = 'Pausar';
+
+            // Atualiza cartões de métricas
+            document.getElementById('resPeriodo').textContent = periodo.toFixed(4).replace('.', ',') + ' s';
+            document.getElementById('resFreq').textContent = freq.toFixed(2).replace('.', ',') + ' Hz';
+            document.getElementById('resDeform').textContent = deformCm.toFixed(2).replace('.', ',') + ' cm';
+            document.getElementById('resVmax').textContent = vMax.toFixed(2).replace('.', ',') + ' m/s';
+
+            gerarTabelaSimulada(k, mKg, periodo);
+        }
+
+        function gerarTabelaSimulada(k, mKg, periodoTeorico) {
+            const tempo10Base = periodoTeorico * 10;
+            let tempos = [];
+
+            for (let i = 0; i < 5; i++) {
+                // Pequeno ruído humano realista entre -0.05 s e +0.05 s
+                let ruido = (Math.random() - 0.5) * 0.10;
+                let tMedido = Math.max(0.10, tempo10Base + ruido);
+                tempos.push(Number(tMedido.toFixed(2)));
+            }
+
+            let tMax = Math.max(...tempos);
+            let tMin = Math.min(...tempos);
+            let dispersao = tMax - tMin;
+            let soma = tempos.reduce((acc, v) => acc + v, 0);
+            let tMed10 = soma / 5;
+            let periodoMedio = tMed10 / 10;
+            let periodoQuad = periodoMedio * periodoMedio;
+
+            const fmt = (num, casas) => num.toFixed(casas).replace('.', ',');
+
+            const tbody = document.getElementById('corpoTabelaSimulada');
+            tbody.innerHTML = `
+                <tr>
+                    <td><strong>${fmt(k, 2)}</strong></td>
+                    <td><strong>${fmt(mKg, 4)}</strong></td>
+                    <td>${fmt(tempos[0], 2)}</td>
+                    <td>${fmt(tempos[1], 2)}</td>
+                    <td>${fmt(tempos[2], 2)}</td>
+                    <td>${fmt(tempos[3], 2)}</td>
+                    <td>${fmt(tempos[4], 2)}</td>
+                    <td>${fmt(dispersao, 2)} s</td>
+                    <td>${fmt(tMed10, 3)}</td>
+                    <td><strong>${fmt(periodoMedio, 4)}</strong></td>
+                    <td>${fmt(periodoQuad, 6)}</td>
+                </tr>
+            `;
+        }
+
+        function desenharSimulador(timestamp) {
+            if (!simEstado.ultimoFrame) simEstado.ultimoFrame = timestamp;
+            let dt = (timestamp - simEstado.ultimoFrame) / 1000;
+            simEstado.ultimoFrame = timestamp;
+
+            if (!simEstado.pausado && dt < 0.1) {
+                simEstado.tempoDecorrido += dt;
+            }
+
+            const canvas = document.getElementById('canvasMola');
+            if (canvas) {
+                const ctx = canvas.getContext('2d');
+                const w = canvas.width;
+                const h = canvas.height;
+
+                ctx.clearRect(0, 0, w, h);
+
+                // Régua lateral simples (escala visual)
+                ctx.strokeStyle = '#cbd5e1';
+                ctx.fillStyle = '#64748b';
+                ctx.font = '11px Segoe UI, sans-serif';
+                ctx.lineWidth = 1;
+                for (let y = 70; y <= 320; y += 10) {
+                    let comp = (y % 50 === 0) ? 14 : 7;
+                    ctx.beginPath();
+                    ctx.moveTo(32, y);
+                    ctx.lineTo(32 + comp, y);
+                    ctx.stroke();
+                    if (y % 50 === 0) {
+                        ctx.fillText(((y - 190) / 8).toFixed(0) + ' cm', 50, y + 4);
+                    }
+                }
+
+                // Suporte superior
+                ctx.fillStyle = '#1e3a8a';
+                ctx.fillRect(110, 18, 180, 12);
+                ctx.fillStyle = '#475569';
+                ctx.fillRect(196, 30, 8, 16);
+
+                // Posição de equilíbrio e deslocamento
+                const yEquilibrio = 190;
+                const escalaPxPorCm = Math.min(8, 85 / Math.max(simEstado.ampCm, 1));
+                const deslocamentoCm = simEstado.ampCm * Math.cos(simEstado.omega * simEstado.tempoDecorrido);
+                const yMassa = yEquilibrio + deslocamentoCm * escalaPxPorCm;
+
+                // Linha tracejada da posição de equilíbrio
+                ctx.save();
+                ctx.setLineDash([6, 4]);
+                ctx.strokeStyle = '#0ea5e9';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.moveTo(95, yEquilibrio);
+                ctx.lineTo(310, yEquilibrio);
+                ctx.stroke();
+                ctx.restore();
+
+                ctx.fillStyle = '#0284c7';
+                ctx.font = 'bold 11px Segoe UI, sans-serif';
+                ctx.fillText('Equilíbrio (x = 0)', 235, yEquilibrio - 6);
+
+                // Desenho da mola helicoidal (zigue-zague)
+                const topoMola = 46;
+                const baseMola = yMassa - 20;
+                const espiras = 14;
+                const larguraMola = 18;
+                const passo = (baseMola - topoMola) / espiras;
+
+                ctx.strokeStyle = '#334155';
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.moveTo(200, topoMola);
+                for (let i = 1; i < espiras; i++) {
+                    let x = 200 + (i % 2 === 0 ? -larguraMola : larguraMola);
+                    let y = topoMola + i * passo;
+                    ctx.lineTo(x, y);
+                }
+                ctx.lineTo(200, baseMola);
+                ctx.stroke();
+
+                // Corpo suspenso (massa)
+                const raioMassa = Math.min(26, Math.max(14, 12 + Math.sqrt(simEstado.mKg * 1000) * 0.9));
+                ctx.fillStyle = '#2563eb';
+                ctx.beginPath();
+                ctx.arc(200, yMassa, raioMassa, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = '#1e3a8a';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 11px Segoe UI, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText((simEstado.mKg * 1000).toFixed(0) + 'g', 200, yMassa + 4);
+                ctx.textAlign = 'left';
+
+                // Cronômetro e contador de oscilações no canto
+                const oscilacoesCompletas = Math.floor(simEstado.tempoDecorrido / simEstado.periodo);
+                ctx.fillStyle = '#1e293b';
+                ctx.font = 'bold 12px Segoe UI, sans-serif';
+                ctx.fillText('Tempo: ' + simEstado.tempoDecorrido.toFixed(2) + ' s', 250, 52);
+                ctx.fillText('Oscilações: ' + oscilacoesCompletas, 250, 70);
+            }
+
+            requestAnimationFrame(desenharSimulador);
+        }
+
+        // Inicializa o simulador ao abrir a página
+        window.addEventListener('DOMContentLoaded', () => {
+            iniciarSimulacao();
+            requestAnimationFrame(desenharSimulador);
+        });
+    </script>
+
+</body>
+</html>
